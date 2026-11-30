@@ -12,15 +12,39 @@ using System.Security.Cryptography;
 
 class Program
 {   delegate bool Check(int n);
-        static bool IsEven(int n){return n%2 ==0;}
-    static void Main()
+//         static bool IsEven(int n){return n%2 ==0;}
+    static async Task  Main(string[] args)
     {
-        List<string> list = new List<string>{"Apple", "Grape", "Banana"};
-        IEnumerable<string> q = list.
-                Where(p=>p.StartsWith("A"));
-        var nums = new Sere(p=>p%3==0);
-        List<int. arr = v.ToList();
-        Array.ForEach(nameof=>Console.WriteLine(n));
+        Console.WriteLine("계산 시작");
+        // 오래걸리는 계산을 다른 스레드에 맡김(맡기고 다음 줄로 넘어감)
+        Task<int> task1 = Task.Run(()=> Longcalc(5));
+        Console.WriteLine("계산은 맡겨두고, 다른일 하는 중...");
+        //결과가 필요하니 기다림
+        int sum = await task1;
+        Console.WriteLine($"Sum = {sum}");
+
+      
+
+    }
+static int Longcalc(int times)
+    {
+        int result =0;
+        for(int i=0; i<times; i++)
+        {
+            result+=i;
+            Thread.Sleep(1000);//오래 걸리는 작업 흉내
+            Console.WriteLine($"{i}번쨰 계산 완료");
+        }
+        return result;
+    }
+void dynamicExample()
+    {
+          // List<string> list = new List<string>{"Apple", "Grape", "Banana"};
+        // IEnumerable<string> q = list.
+        //         Where(p=>p.StartsWith("A"));
+        // var nums = new Sere(p=>p%3==0);
+        // List<int. arr = v.ToList();
+        // Array.ForEach(nameof=>Console.WriteLine(n));
 
         // var t = new{ Name = "Kim", Age = 20};
 
@@ -28,10 +52,7 @@ class Program
     // Action<string> p =s=> Console.Write(a);
     // p("abc");
     
-
     }
-
-
 void RunTest()
     {
         var v = new[]
