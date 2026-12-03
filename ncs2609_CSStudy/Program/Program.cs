@@ -3,6 +3,7 @@ using System.Collections;
 using System.Text;
 namespace CSStudy;
 
+using System.Data;
 using System.Globalization;
 using System.Net;
 using System.Security.Cryptography;
@@ -13,15 +14,43 @@ using System.Security.Cryptography;
 class Program
 {   delegate bool Check(int n);
 //         static bool IsEven(int n){return n%2 ==0;}
-    static async Task  Main(string[] args)
+    static void  Main(string[] args)
     {
-        Console.WriteLine("계산 시작");
-        // 오래걸리는 계산을 다른 스레드에 맡김(맡기고 다음 줄로 넘어감)
-        Task<int> task1 = Task.Run(()=> Longcalc(5));
-        Console.WriteLine("계산은 맡겨두고, 다른일 하는 중...");
-        //결과가 필요하니 기다림
-        int sum = await task1;
-        Console.WriteLine($"Sum = {sum}");
+
+        // int? cnt;
+        // if(rows == null)
+        // {
+        //     cnt = null;
+        // }
+        // else
+        // {
+        //     cnt = rows.Count;
+        // }
+        int? cnt = rows?.Count;
+        int cnt2 = rows?.Count; //int 는 null을 받을 수 없는 타입/
+        int cnt2 = rows?.Count ?? 0;  //null이면 0을 넘김
+        List<int> list;
+        if(list == null)
+        {
+            
+        }
+        list.Add(a ??= 1);
+        list.Add(b ??= 2);
+      
+
+            return list;
+        int? a = null;
+        int b = a ?? 1;
+        // b=1, a=null
+        a ??= 100; //a=100;
+
+        // Console.WriteLine("계산 시작");
+        // // 오래걸리는 계산을 다른 스레드에 맡김(맡기고 다음 줄로 넘어감)
+        // Task<int> task1 = Task.Run(()=> Longcalc(5));
+        // Console.WriteLine("계산은 맡겨두고, 다른일 하는 중...");
+        // //결과가 필요하니 기다림
+        // int sum = await task1;
+        // Console.WriteLine($"Sum = {sum}");
 
       
 
