@@ -4,6 +4,7 @@ using System.Text;
 namespace CSStudy;
 
 using System.Data;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Net;
 using System.Security.Cryptography;
@@ -17,43 +18,91 @@ class Program
     static void  Main(string[] args)
     {
 
-        // int? cnt;
-        // if(rows == null)
-        // {
-        //     cnt = null;
-        // }
-        // else
-        // {
-        //     cnt = rows.Count;
-        // }
-        int? cnt = rows?.Count;
-        int cnt2 = rows?.Count; //int 는 null을 받을 수 없는 타입/
-        int cnt2 = rows?.Count ?? 0;  //null이면 0을 넘김
-        List<int> list;
-        if(list == null)
+        GetXY(out var a, out var b);
+        int d= 5;
+        AddTen(ref d);
+        Console.WriteLine(d); //d+=5;
+        MakeTen(out int e); // 초기화 없이, 선언도 같이
+        Console.WriteLine(e);
+
+        GetXY(out var f, out var g);
+        GetXY(out var h, out _);
+        Console.WriteLine(h);
+
+    // int number;
+    // bool success = int.TryParse("a123", out number);
+    bool success = int.TryParse("a123", out int number);
+    string input = "123";
+    if(int.TryParse(input, out var result))
         {
-            
+            Console.WriteLine(result);
         }
-        list.Add(a ??= 1);
-        list.Add(b ??= 2);
+
+      if(!int.TryParse(input,_))
+        {
+            Console.WriteLine("숫자만 입력하세요");
+        }
+
+    }
+    static void Divide(int a, int b, out int q, out int r)
+    {
+        q = a/b;
+        r= a%b;
+        //몫만 필요할때
+        Divide(17,5,out var qq, out_);
+
+        //나머지만 필요할때
+    }
+    static void test_()
+    {
+        
+        // // int? cnt;
+        // // if(rows == null)
+        // // {
+        // //     cnt = null;
+        // // }
+        // // else
+        // // {
+        // //     cnt = rows.Count;
+        // // }
+        // int? cnt = rows?.Count;
+        // int cnt2 = rows?.Count; //int 는 null을 받을 수 없는 타입/
+        // int cnt2 = rows?.Count ?? 0;  //null이면 0을 넘김
+        // List<int> list;
+        // if(list == null)
+        // {
+            
+        // }
+        // list.Add(a ??= 1);
+        // list.Add(b ??= 2);
       
 
-            return list;
-        int? a = null;
-        int b = a ?? 1;
-        // b=1, a=null
-        a ??= 100; //a=100;
+        //     return list;
+        // int? a = null;
+        // int b = a ?? 1;
+        // // b=1, a=null
+        // a ??= 100; //a=100;
 
-        // Console.WriteLine("계산 시작");
-        // // 오래걸리는 계산을 다른 스레드에 맡김(맡기고 다음 줄로 넘어감)
-        // Task<int> task1 = Task.Run(()=> Longcalc(5));
-        // Console.WriteLine("계산은 맡겨두고, 다른일 하는 중...");
-        // //결과가 필요하니 기다림
-        // int sum = await task1;
-        // Console.WriteLine($"Sum = {sum}");
+        // // Console.WriteLine("계산 시작");
+        // // // 오래걸리는 계산을 다른 스레드에 맡김(맡기고 다음 줄로 넘어감)
+        // // Task<int> task1 = Task.Run(()=> Longcalc(5));
+        // // Console.WriteLine("계산은 맡겨두고, 다른일 하는 중...");
+        // // //결과가 필요하니 기다림
+        // // int sum = await task1;
+        // // Console.WriteLine($"Sum = {sum}");
+    }
+    static void MakeTen(out int n)
+    {
+        n= 10;
 
-      
-
+    }
+    static void AddTen(ref int n)
+    {
+        n = n+10;
+    }
+    static void GetXY(out int x, out int y)
+    {
+    x=10; y=20;
     }
 static int Longcalc(int times)
     {
