@@ -18,31 +18,49 @@ class Program
     static void  Main(string[] args)
     {
 
-        GetXY(out var a, out var b);
-        int d= 5;
-        AddTen(ref d);
-        Console.WriteLine(d); //d+=5;
-        MakeTen(out int e); // 초기화 없이, 선언도 같이
-        Console.WriteLine(e);
+        var list = new List<int>{1,2,3,4,5};
+        var r = Calculate(list);
+        Console.WriteLine($"{r.count}개, 총합: {r.sum}");
+    }
+    void Cal1(List<int> list, out int cnt, out int sum, out double avg)
+    {
+        
+    }
+    static void temp_a()
+    {
+            //     GetXY(out var a, out var b);
+    //     int d= 5;
+    //     AddTen(ref d);
+    //     Console.WriteLine(d); //d+=5;
+    //     MakeTen(out int e); // 초기화 없이, 선언도 같이
+    //     Console.WriteLine(e);
 
-        GetXY(out var f, out var g);
-        GetXY(out var h, out _);
-        Console.WriteLine(h);
+    //     GetXY(out var f, out var g);
+    //     GetXY(out var h, out _);
+    //     Console.WriteLine(h);
 
-    // int number;
-    // bool success = int.TryParse("a123", out number);
-    bool success = int.TryParse("a123", out int number);
-    string input = "123";
-    if(int.TryParse(input, out var result))
-        {
-            Console.WriteLine(result);
-        }
+    // // int number;
+    // // bool success = int.TryParse("a123", out number);
+    // bool success = int.TryParse("a123", out int number);
+    // string input = "123";
+    // if(int.TryParse(input, out var result))
+    //     {
+    //         Console.WriteLine(result);
+    //     }
 
-      if(!int.TryParse(input,_))
-        {
-            Console.WriteLine("숫자만 입력하세요");
-        }
-
+    //   if(!int.TryParse(input,_))
+    //     {
+    //         Console.WriteLine("숫자만 입력하세요");
+    //     }
+    }
+    static(int count, int sum, double average) Calculate (List<int> list)
+    {
+        int cnt =0, sum=0;
+        double avg = 0;
+        cnt = list.Count;
+        sum = list.Sum();
+        avg = sum / cnt;
+        return (cnt, sum, avg);
     }
     static void Divide(int a, int b, out int q, out int r)
     {
