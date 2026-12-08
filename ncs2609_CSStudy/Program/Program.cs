@@ -18,7 +18,21 @@ class Program
     static void  Main(string[] args)
     {
 
-        var list = new List<int>{1,2,3,4,5};
+        string filename = "C:\\Temp\\1.txt";
+        string filename2 = @"C:\Temp\1.txt";
+        string multiline = @"쓰다보니 길어져서
+        다음줄로 하고 싶다
+        다음줄
+        되네";
+        string code = @"
+        public string ReadFile(string filename){
+        }
+        ";
+
+    }
+    static void TupleSample()
+    {
+            var list = new List<int>{1,2,3,4,5};
         var r = Calculate(list);
         Console.WriteLine($"{r.count}개, 총합: {r.sum}");
     }
